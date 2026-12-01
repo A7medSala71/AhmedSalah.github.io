@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#0F1C18">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/style.css?v=3">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -21,258 +21,245 @@
         <li><a href="#research">Research</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
+        <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><a href="assets/Ahmed_Salah_CV.pdf" class="nav-cv">CV (PDF)</a></li>
       </ul>
+      <a href="assets/Ahmed_Salah_CV.pdf" class="nav-cv">CV (PDF)</a>
     </nav>
   </header>
 
   <main id="main">
-    <!-- Hero -->
-    <section class="hero" id="top">
-      <div class="hero-intro">
-        <h1 class="hero-name">Ahmed Salah</h1>
-        <p class="hero-lead">I build machine-learning systems and the embedded hardware they run on.</p>
-        <p class="hero-body">
-          Senior Communications and Information Engineering student at Zewail City (CGPA 3.56/4.00, Provost’s Honors Roll twice).
-          I’m building a Siemens-sponsored autonomous-driving testbed for my graduation project, and I’m first author of a paper on
-          agentic LLM test generation, presented at IC-FTAI 2026.
-        </p>
-        <p class="hero-status">Looking for ML/AI research, computer vision or embedded engineering roles.</p>
-        <div class="hero-actions">
-          <a class="btn btn-solid" href="assets/Ahmed_Salah_CV.pdf">Download CV (PDF)</a>
-          <a class="btn btn-line" href="mailto:a7med.alah1416@gmail.com">Email me</a>
+    <!-- ===== Hero (dark, graticule) ===== -->
+    <section class="hero dark" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-intro">
+          <h1 class="hero-name">Ahmed<br>Salah</h1>
+          <p class="hero-lead">I build machine-learning systems and the embedded hardware they run on.</p>
+          <p class="hero-body">
+            Senior Communications and Information Engineering student at Zewail City (CGPA 3.56/4.00, Provost’s Honors Roll twice).
+            First author of a paper on agentic LLM test generation, presented at IC-FTAI 2026.
+          </p>
+          <p class="hero-status">Looking for ML/AI research, computer vision or embedded engineering roles.</p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="assets/Ahmed_Salah_CV.pdf">Download CV (PDF)</a>
+            <a class="btn btn-line" href="mailto:a7med.alah1416@gmail.com">Email me</a>
+          </div>
         </div>
+
+        <figure class="scope" aria-labelledby="scope-caption">
+          <svg class="scope-screen" viewBox="0 0 640 420" role="img" aria-labelledby="scope-title scope-desc">
+            <title id="scope-title">Hardware-in-the-loop testbed</title>
+            <desc id="scope-desc">The CARLA simulator on a PC sends camera and LiDAR frames to an NVIDIA Jetson Orin Nano. On the Jetson, sensor fusion feeds an FSM behaviour planner, then a SAC controller, then a safety watchdog. Control commands go back to CARLA.</desc>
+            <g class="node">
+              <rect x="28" y="152" width="164" height="116" rx="3"/>
+              <text x="46" y="190" class="t-strong">CARLA</text>
+              <text x="46" y="214" class="t-dim">driving simulator</text>
+              <text x="46" y="236" class="t-dim">on a PC</text>
+            </g>
+            <rect x="296" y="30" width="318" height="362" rx="4" class="board"/>
+            <text x="316" y="62" class="t-strong">Jetson Orin Nano</text>
+            <text x="598" y="62" class="t-dim" text-anchor="end">TensorRT</text>
+            <g class="stage s1"><rect x="326" y="84" width="258" height="56" rx="3"/><text x="344" y="118">Camera + LiDAR fusion</text></g>
+            <g class="stage s2"><rect x="326" y="164" width="258" height="56" rx="3"/><text x="344" y="198">FSM behaviour planner</text></g>
+            <g class="stage s3"><rect x="326" y="244" width="258" height="56" rx="3"/><text x="344" y="278">SAC controller (deep RL)</text></g>
+            <g class="stage s4"><rect x="326" y="324" width="258" height="50" rx="3"/><text x="344" y="355">Safety watchdog</text></g>
+            <path class="trace ch2 tr-in" pathLength="1" d="M192 182 H252 V112 H326"/>
+            <path class="trace ch2 tr-a" pathLength="1" d="M455 140 V164"/>
+            <path class="trace ch2 tr-b" pathLength="1" d="M455 220 V244"/>
+            <path class="trace ch2 tr-c" pathLength="1" d="M455 300 V324"/>
+            <path class="trace ch1 tr-out" pathLength="1" d="M326 349 H252 V238 H192"/>
+          </svg>
+          <figcaption id="scope-caption">
+            <ul class="scope-legend">
+              <li><span class="sw sw-ch2" aria-hidden="true"></span>Sensor frames to the Jetson</li>
+              <li><span class="sw sw-ch1" aria-hidden="true"></span>Steering, throttle and brake back to CARLA</li>
+            </ul>
+            <p><strong>Now: graduation project, sponsored by Siemens.</strong> A real Jetson Orin Nano runs the driving stack while CARLA simulates the car,
+            so planning and control are measured on edge hardware. Per-stage P50/P95/P99 latency is tracked against real-time deadlines,
+            and the watchdog falls back to braking. Team of five, ROS 2, September 2026 to now.</p>
+          </figcaption>
+        </figure>
       </div>
 
-      <figure class="scope" aria-labelledby="scope-caption">
-        <svg class="scope-screen" viewBox="0 0 640 420" role="img" aria-labelledby="scope-title scope-desc">
-          <title id="scope-title">Hardware-in-the-loop testbed</title>
-          <desc id="scope-desc">The CARLA simulator on a PC sends camera and LiDAR frames to an NVIDIA Jetson Orin Nano. On the Jetson, sensor fusion feeds an FSM behaviour planner, then a SAC controller, then a safety watchdog. Control commands go back to CARLA.</desc>
-          <defs>
-            <pattern id="grat" width="64" height="42" patternUnits="userSpaceOnUse">
-              <path d="M64 0H0V42" fill="none" class="grat-line"/>
-            </pattern>
-          </defs>
-          <rect width="640" height="420" fill="url(#grat)"/>
-          <line x1="0" y1="210" x2="640" y2="210" class="grat-axis"/>
-          <line x1="320" y1="0" x2="320" y2="420" class="grat-axis"/>
-
-          <!-- CARLA -->
-          <g class="node node-pc">
-            <rect x="28" y="152" width="164" height="116" rx="3"/>
-            <text x="46" y="190" class="t-strong">CARLA</text>
-            <text x="46" y="214" class="t-dim">driving simulator</text>
-            <text x="46" y="236" class="t-dim">on a PC</text>
-          </g>
-
-          <!-- Jetson -->
-          <rect x="296" y="30" width="318" height="362" rx="4" class="board"/>
-          <text x="316" y="62" class="t-strong">Jetson Orin Nano</text>
-          <text x="598" y="62" class="t-dim" text-anchor="end">TensorRT</text>
-
-          <g class="stage s1"><rect x="326" y="84" width="258" height="56" rx="3"/><text x="344" y="118">Camera + LiDAR fusion</text></g>
-          <g class="stage s2"><rect x="326" y="164" width="258" height="56" rx="3"/><text x="344" y="198">FSM behaviour planner</text></g>
-          <g class="stage s3"><rect x="326" y="244" width="258" height="56" rx="3"/><text x="344" y="278">SAC controller (deep RL)</text></g>
-          <g class="stage s4"><rect x="326" y="324" width="258" height="50" rx="3"/><text x="344" y="355">Safety watchdog</text></g>
-
-          <path class="trace ch2 tr-in" pathLength="1" d="M192 182 H252 V112 H326"/>
-          <path class="trace ch2 tr-a" pathLength="1" d="M455 140 V164"/>
-          <path class="trace ch2 tr-b" pathLength="1" d="M455 220 V244"/>
-          <path class="trace ch2 tr-c" pathLength="1" d="M455 300 V324"/>
-          <path class="trace ch1 tr-out" pathLength="1" d="M326 349 H252 V238 H192"/>
-        </svg>
-        <figcaption id="scope-caption">
-          <ul class="scope-legend">
-            <li><span class="sw sw-ch2" aria-hidden="true"></span>Sensor frames to the Jetson</li>
-            <li><span class="sw sw-ch1" aria-hidden="true"></span>Steering, throttle and brake back to CARLA</li>
-          </ul>
-          <p><strong>Graduation project, sponsored by Siemens.</strong> A real Jetson Orin Nano runs the driving stack while CARLA simulates the car,
-          so we measure planning and control on edge hardware, not just in simulation. Per-stage P50/P95/P99 latency is tracked against real-time deadlines,
-          and the watchdog falls back to braking. Team of five, ROS 2, September 2026 to now.</p>
-        </figcaption>
-      </figure>
+      <div class="wrap">
+        <ul class="channel-bar" aria-label="Areas of work">
+          <li><a class="chan ch1" href="#projects" data-jump="ch1"><span class="chan-id">CH1</span><span class="chan-name">Embedded and IoT</span><span class="chan-count">2 internships, 3 projects</span></a></li>
+          <li><a class="chan ch2" href="#projects" data-jump="ch2"><span class="chan-id">CH2</span><span class="chan-name">Vision and ML</span><span class="chan-count">1 internship, 1 training, 6 projects</span></a></li>
+          <li><a class="chan ch3" href="#research"><span class="chan-id">CH3</span><span class="chan-name">LLMs and agents</span><span class="chan-count">1 paper, 2 internships</span></a></li>
+          <li><a class="chan ch4" href="#projects" data-jump="ch4"><span class="chan-id">CH4</span><span class="chan-name">Software and data</span><span class="chan-count">1 internship, 4 projects</span></a></li>
+        </ul>
+      </div>
     </section>
 
-    <!-- Research -->
-    <section class="sec" id="research" aria-labelledby="h-research">
-      <h2 id="h-research">Research</h2>
-      <div class="sec-body">
+    <!-- ===== Research (light) ===== -->
+    <section class="sec light" id="research" aria-labelledby="h-research">
+      <div class="wrap">
+        <h2 class="sec-title" id="h-research">Research</h2>
         <article class="paper">
-          <p class="paper-venue">IC-FTAI 2026, Alexandria, Egypt. Accepted and presented, in press.</p>
-          <h3 class="paper-title">Oracle-Quality Test Generation: Mutation-Guided Refinement for Agentic LLM Unit Test Generation</h3>
-          <p class="paper-authors"><span class="me">A. S. Mohamed</span>, A. M. Gaber, M. S. Aboamer, D. Shawky, H. A. Rashwan</p>
-          <p class="prose">
-            Can an LLM write unit tests that actually catch bugs? I designed a mutation-guided refinement loop for Gemini-generated Python tests
-            and compared two kinds of feedback (raw error traces and a program-state-prediction prompt) against single-shot and five-call consensus baselines.
-            I built the validity-gated mutation-testing evaluator, ran the 360-run study (30 functions, 3 repeats, 4 systems), analysed it with paired
-            Wilcoxon tests and Holm correction, and wrote the Results and Discussion.
-          </p>
-          <dl class="findings">
-            <div><dt>79.2%</dt><dd>mutation score with refinement, against 77.1% for single-shot generation</dd></div>
-            <div><dt>About a third</dt><dd>of the tokens used by the five-call consensus baseline</dd></div>
+          <div class="paper-main">
+            <p class="paper-venue"><span class="ch-tag ch3">LLMs and agents</span> IC-FTAI 2026, Alexandria. Accepted and presented, in press.</p>
+            <h3 class="paper-title">Oracle-Quality Test Generation: Mutation-Guided Refinement for Agentic LLM Unit Test Generation</h3>
+            <p class="paper-authors"><span class="me">A. S. Mohamed</span>, A. M. Gaber, M. S. Aboamer, D. Shawky, H. A. Rashwan</p>
+            <p class="prose">
+              Can an LLM write unit tests that actually catch bugs? I designed a mutation-guided refinement loop for Gemini-generated Python tests,
+              comparing raw error-trace feedback and a program-state-prediction prompt against single-shot and five-call consensus baselines.
+              I built the validity-gated mutation-testing evaluator, ran the 360-run study (30 functions, 3 repeats, 4 systems), analysed it with
+              paired Wilcoxon tests and Holm correction, and wrote the Results and Discussion.
+            </p>
+            <p class="paper-links"><a href="https://github.com/A7medSala71/AI-Agentic-Testing">Code on GitHub</a></p>
+          </div>
+          <dl class="readouts">
+            <div class="readout">
+              <dt>Mutation score with refinement</dt>
+              <dd><span class="big">79.2%</span><span class="vs">against 77.1% for single-shot generation</span></dd>
+            </div>
+            <div class="readout">
+              <dt>Token cost</dt>
+              <dd><span class="big">≈ ⅓</span><span class="vs">of the five-call consensus baseline</span></dd>
+            </div>
+            <div class="readout">
+              <dt>Study size</dt>
+              <dd><span class="big">360 runs</span><span class="vs">30 functions, 3 repeats, 4 systems</span></dd>
+            </div>
           </dl>
-          <p class="paper-links">
-            <a href="https://github.com/A7medSala71/AI-Agentic-Testing">Code on GitHub</a>
-          </p>
         </article>
       </div>
     </section>
 
-    <!-- Experience -->
-    <section class="sec" id="experience" aria-labelledby="h-experience">
-      <h2 id="h-experience">Experience</h2>
-      <div class="sec-body">
-        <ol class="timeline">
-          <li class="job" data-ch="ch3">
+    <!-- ===== Experience (dark, logic analyzer) ===== -->
+    <section class="sec dark" id="experience" aria-labelledby="h-experience">
+      <div class="wrap">
+        <h2 class="sec-title" id="h-experience">Experience</h2>
+        <p class="sec-lead">Seven internships and trainings since 2024, by area and over time.</p>
+
+        <div class="analyzer" id="analyzer" aria-hidden="true"></div>
+
+        <ol class="jobs">
+          <li class="job" id="job-research" data-ch="ch3" data-start="2026-07" data-end="2026-09" data-short="Agentic AI testing">
             <p class="job-when">Jul – Aug 2026</p>
-            <div class="job-main">
-              <h3>Research intern, pipeline and evaluation lead</h3>
-              <p class="job-where">Agentic AI Testing, Software Development Program, CSAI, Zewail City <span class="ch-tag ch3">LLMs and agents</span></p>
-              <p class="prose">Built the refinement pipeline and evaluator behind the IC-FTAI 2026 paper above. Supervised by Dr. Doaa Shawky and Dr. Hassan Rashwan; rated “excellent” by the program director.</p>
-            </div>
+            <h3>Research intern, pipeline and evaluation lead</h3>
+            <p class="job-where">Agentic AI Testing, CSAI, Zewail City</p>
+            <p class="job-text">Built the refinement pipeline and evaluator behind the IC-FTAI 2026 paper. Supervised by Dr. Doaa Shawky and Dr. Hassan Rashwan; rated “excellent” by the program director.</p>
           </li>
-          <li class="job" data-ch="ch3">
+          <li class="job" id="job-dafi" data-ch="ch3" data-start="2026-07-22" data-end="2026-08-27" data-short="DaFi Labs">
             <p class="job-when">Jul – Aug 2026</p>
-            <div class="job-main">
-              <h3>AI automation and AI agents intern</h3>
-              <p class="job-where">DaFi Labs, with EmpRadar.ai and EmraSkills, remote <span class="ch-tag ch3">LLMs and agents</span></p>
-              <p class="prose">Built n8n agent workflows with LLM calls, webhooks and conversation memory, and automated Gmail and Sheets. Connected agent back ends to Next.js front ends deployed on Vercel.</p>
-            </div>
+            <h3>AI automation and AI agents intern</h3>
+            <p class="job-where">DaFi Labs, with EmpRadar.ai and EmraSkills, remote</p>
+            <p class="job-text">Built n8n agent workflows with LLM calls, webhooks and conversation memory, and automated Gmail and Sheets. Connected agent back ends to Next.js front ends on Vercel.</p>
           </li>
-          <li class="job" data-ch="ch1">
+          <li class="job" id="job-agritwin" data-ch="ch1" data-start="2026-06" data-end="2026-12" data-short="AgriTwin">
             <p class="job-when">Summer – Fall 2026</p>
-            <div class="job-main">
-              <h3>Field sensor hardware intern, IoT track</h3>
-              <p class="job-where">AgriTwin digital twin platform, Zewail City <span class="ch-tag ch1">Embedded and IoT</span></p>
-              <p class="prose">Built an ESP32 field node with soil moisture, rain, DHT temperature and humidity, a BMP180 barometer and an RS485/Modbus NPK soil sensor, streaming into the Farm Twin Core. Calibrated N/P/K readings and wrote a Modbus tool that finds the sensor’s baud rate and slave ID.</p>
-            </div>
+            <h3>Field sensor hardware intern, IoT track</h3>
+            <p class="job-where">AgriTwin digital twin platform, Zewail City</p>
+            <p class="job-text">Built an ESP32 field node with soil moisture, rain, temperature, humidity, pressure and an RS485/Modbus NPK soil sensor, streaming into the Farm Twin Core. Calibrated N/P/K readings and wrote a Modbus tool that finds the sensor’s baud rate and slave ID.</p>
           </li>
-          <li class="job" data-ch="ch1">
+          <li class="job" id="job-humanoid" data-ch="ch1" data-start="2026-06" data-end="2026-09" data-short="Humanoid robot">
             <p class="job-when">Summer 2026</p>
-            <div class="job-main">
-              <h3>Embedded systems intern, 3D-printed humanoid robot</h3>
-              <p class="job-where">Zewail City Laboratories, Phase II, team of four <span class="ch-tag ch1">Embedded and IoT</span></p>
-              <p class="prose">Wrote Arduino firmware for a 16-servo biped (PCA9685 over I²C, MPU6050 IMU) with per-joint limits and smooth interpolated motion. Added a complementary-filter and PD balance controller with fall protection, a sinusoidal walking gait and a gesture library.</p>
-            </div>
+            <h3>Embedded systems intern, 3D-printed humanoid robot</h3>
+            <p class="job-where">Zewail City Laboratories, team of four</p>
+            <p class="job-text">Wrote Arduino firmware for a 16-servo biped (PCA9685 over I²C, MPU6050 IMU) with per-joint limits and smooth motion, plus a complementary-filter and PD balance controller with fall protection, a walking gait and a gesture library.</p>
           </li>
-          <li class="job" data-ch="ch2">
+          <li class="job" id="job-gtc" data-ch="ch2" data-start="2025-08" data-end="2025-10" data-short="GTC">
             <p class="job-when">Aug – Sep 2025</p>
-            <div class="job-main">
-              <h3>Machine learning intern</h3>
-              <p class="job-where">Genius Technology Center <span class="ch-tag ch2">Vision and ML</span></p>
-              <p class="prose">Finished the ML track with a 96.8% score, building hotel-booking and diabetes prediction models in scikit-learn.</p>
-            </div>
+            <h3>Machine learning intern</h3>
+            <p class="job-where">Genius Technology Center</p>
+            <p class="job-text">Finished the ML track with a 96.8% score, building hotel-booking and diabetes prediction models in scikit-learn.</p>
           </li>
-          <li class="job" data-ch="ch4">
+          <li class="job" id="job-depi" data-ch="ch4" data-start="2024-12" data-end="2025-06" data-short="DEPI">
             <p class="job-when">Dec 2024 – May 2025</p>
-            <div class="job-main">
-              <h3>Data analysis intern</h3>
-              <p class="job-where">Digital Egypt Pioneers Initiative (DEPI), MCIT <span class="ch-tag ch4">Software and data</span></p>
-              <p class="prose">Exploratory analysis, dashboards and large-scale data work in Python, SQL and Excel.</p>
-            </div>
+            <h3>Data analysis intern</h3>
+            <p class="job-where">Digital Egypt Pioneers Initiative, MCIT</p>
+            <p class="job-text">Exploratory analysis, dashboards and large-scale data work in Python, SQL and Excel.</p>
           </li>
-          <li class="job" data-ch="ch2">
+          <li class="job" id="job-sprints" data-ch="ch2" data-start="2024-06" data-end="2024-09" data-short="Sprints × Microsoft">
             <p class="job-when">Summer 2024</p>
-            <div class="job-main">
-              <h3>AI and machine learning trainee</h3>
-              <p class="job-where">Sprints × Microsoft <span class="ch-tag ch2">Vision and ML</span></p>
-              <p class="prose">Built an end-to-end heart disease prediction system in scikit-learn with about 85% accuracy.</p>
-            </div>
+            <h3>AI and machine learning trainee</h3>
+            <p class="job-where">Sprints × Microsoft</p>
+            <p class="job-text">Built an end-to-end heart disease prediction system in scikit-learn with about 85% accuracy.</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- Projects -->
-    <section class="sec" id="projects" aria-labelledby="h-projects">
-      <h2 id="h-projects">Projects</h2>
-      <div class="sec-body">
-        <div class="channels" role="group" aria-label="Show projects by area">
-          <button type="button" class="ch-btn" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="ch-btn ch1" data-filter="ch1" aria-pressed="false">Embedded and IoT</button>
-          <button type="button" class="ch-btn ch2" data-filter="ch2" aria-pressed="false">Vision and ML</button>
-          <button type="button" class="ch-btn ch4" data-filter="ch4" aria-pressed="false">Software and data</button>
+    <!-- ===== Projects (light) ===== -->
+    <section class="sec light" id="projects" aria-labelledby="h-projects">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title" id="h-projects">Projects</h2>
+          <div class="channels" role="group" aria-label="Show projects by area">
+            <button type="button" class="ch-btn" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="ch-btn ch1" data-filter="ch1" aria-pressed="false">Embedded and IoT</button>
+            <button type="button" class="ch-btn ch2" data-filter="ch2" aria-pressed="false">Vision and ML</button>
+            <button type="button" class="ch-btn ch4" data-filter="ch4" aria-pressed="false">Software and data</button>
+          </div>
         </div>
         <p class="sr-only" aria-live="polite" id="filter-status"></p>
 
-        <ul class="projects">
-          <li class="proj proj-lead" data-ch="ch2">
-            <div class="proj-head">
-              <h3><a href="https://github.com/A7medSala71/Computer-Vision-Project">Traffic sign classification on MTSD</a></h3>
-              <p class="proj-result">96.98% top-1 accuracy across 326 classes</p>
-            </div>
-            <p class="prose">Benchmarked HOG+SVM, a CNN and EfficientNet-B0 on 67K sign crops, then shipped the best model as a Dockerized FastAPI service with ONNX and CoreML exports.</p>
-            <p class="proj-stack"><span class="ch-tag ch2">Vision and ML</span> PyTorch, EfficientNet-B0, FastAPI, Docker</p>
+        <ul class="leads">
+          <li class="proj lead" data-ch="ch2">
+            <p class="lead-metric">96.98%</p>
+            <p class="lead-unit">top-1 accuracy across 326 sign classes</p>
+            <h3><a href="https://github.com/A7medSala71/Computer-Vision-Project">Traffic sign classification on MTSD</a></h3>
+            <p class="lead-text">Benchmarked HOG+SVM, a CNN and EfficientNet-B0 on 67K crops, then shipped the best model as a Dockerized FastAPI service with ONNX and CoreML exports.</p>
+            <p class="stack"><span class="ch-tag ch2">Vision and ML</span> PyTorch, FastAPI, Docker</p>
           </li>
-          <li class="proj proj-lead" data-ch="ch1">
-            <div class="proj-head">
-              <h3><a href="https://github.com/A7medSala71/Embedded_System">Autonomous ADAS RC car</a></h3>
-              <p class="proj-result">Custom PCB with a four-layer safety state machine</p>
-            </div>
-            <p class="prose">A PIC16F877A runs the safety FSM on my own <a href="https://github.com/A7medSala71/RC-Car-Project-Drivers">MCAL/HAL drivers</a>, while a Raspberry Pi adds OpenCV lane detection and a drowsy-driver model. Telemetry reaches a live Next.js dashboard through UART and Firebase.</p>
-            <p class="proj-stack"><span class="ch-tag ch1">Embedded and IoT</span> PIC16F877A, C, Raspberry Pi, OpenCV, Firebase</p>
+          <li class="proj lead" data-ch="ch1">
+            <p class="lead-metric">4 layers</p>
+            <p class="lead-unit">of safety state machine on a custom PCB</p>
+            <h3><a href="https://github.com/A7medSala71/Embedded_System">Autonomous ADAS RC car</a></h3>
+            <p class="lead-text">A PIC16F877A runs the safety FSM on my own <a href="https://github.com/A7medSala71/RC-Car-Project-Drivers">MCAL/HAL drivers</a>; a Raspberry Pi adds OpenCV lane detection and a drowsy-driver model, with a live Next.js dashboard over Firebase.</p>
+            <p class="stack"><span class="ch-tag ch1">Embedded and IoT</span> PIC16F877A, C, OpenCV</p>
           </li>
-          <li class="proj proj-lead" data-ch="ch2">
-            <div class="proj-head">
-              <h3><a href="https://github.com/A7medSala71/LFW_Siamese_Network">Face verification with Siamese networks</a></h3>
-              <p class="proj-result">AUC 0.8612 with MobileNetV2 and triplet loss</p>
-            </div>
-            <p class="prose">Trained Siamese networks on LFW with contrastive and triplet loss and compared backbones; the best reached 77.8% verification accuracy.</p>
-            <p class="proj-stack"><span class="ch-tag ch2">Vision and ML</span> TensorFlow, Keras, MobileNetV2</p>
+          <li class="proj lead" data-ch="ch2">
+            <p class="lead-metric">0.8612</p>
+            <p class="lead-unit">AUC for face verification on LFW</p>
+            <h3><a href="https://github.com/A7medSala71/LFW_Siamese_Network">Face verification with Siamese networks</a></h3>
+            <p class="lead-text">Trained Siamese networks with contrastive and triplet loss and compared backbones; MobileNetV2 with triplet loss reached 77.8% accuracy.</p>
+            <p class="stack"><span class="ch-tag ch2">Vision and ML</span> TensorFlow, MobileNetV2</p>
           </li>
+        </ul>
 
-          <li class="proj" data-ch="ch2">
-            <h3><a href="https://github.com/A7medSala71/marine_species">Marine species classification</a></h3>
-            <p class="prose">Fine-tuned EfficientNetB0 on FathomNet imagery with three strategies and flagged unknown species with MSP-based out-of-distribution detection.</p>
-            <p class="proj-stack"><span class="ch-tag ch2">Vision and ML</span> TensorFlow, Keras</p>
-          </li>
-          <li class="proj" data-ch="ch2">
-            <h3><a href="https://github.com/A7medSala71/sleep_stage_tcn">EEG sleep staging with a TCN</a></h3>
-            <p class="prose">A causal dilated temporal convolutional network for five-class sleep staging on Sleep-EDF, with class-weighted loss for heavy label imbalance.</p>
-            <p class="proj-stack"><span class="ch-tag ch2">Vision and ML</span> PyTorch, PhysioNet</p>
-          </li>
-          <li class="proj" data-ch="ch2">
-            <h3><a href="https://github.com/A7medSala71/svhn_autoencoder">Convolutional autoencoder on SVHN</a></h3>
-            <p class="prose">Compared 64- and 16-dimensional latent spaces to see how much compression costs in reconstruction quality.</p>
-            <p class="proj-stack"><span class="ch-tag ch2">Vision and ML</span> PyTorch</p>
-          </li>
-          <li class="proj" data-ch="ch1">
-            <h3><a href="https://github.com/A7medSala71/Robot-Car">Wi-Fi robot car with cloud control</a></h3>
-            <p class="prose">A 4WD ESP8266 robot with manual, gyroscope-tilt and autonomous obstacle-avoidance modes, driven from a real-time dashboard on Vercel.</p>
-            <p class="proj-stack"><span class="ch-tag ch1">Embedded and IoT</span> ESP8266, Firebase RTDB, JavaScript</p>
-          </li>
-          <li class="proj" data-ch="ch1">
-            <h3><a href="https://github.com/A7medSala71/Smart-Blind-Stick-GPS-GSM">Smart blind stick</a></h3>
-            <p class="prose">Ultrasonic obstacle detection with emergency GPS location sent by SMS over GSM.</p>
-            <p class="proj-stack"><span class="ch-tag ch1">Embedded and IoT</span> Arduino, GPS, GSM</p>
-          </li>
-          <li class="proj" data-ch="ch2">
-            <h3><a href="https://github.com/A7medSala71/Heart-Disease-Model">Heart disease prediction</a></h3>
-            <p class="prose">An ML pipeline on the UCI Heart Disease dataset with preprocessing, feature engineering and model tuning, reaching about 85% accuracy.</p>
-            <p class="proj-stack"><span class="ch-tag ch2">Vision and ML</span> Python, scikit-learn</p>
-          </li>
-          <li class="proj" data-ch="ch4">
-            <h3><a href="https://github.com/A7medSala71/Smart-Student-Performance-Prediction-Model">Student performance prediction</a></h3>
-            <p class="prose">An end-to-end ML pipeline on 20K records with a Streamlit app for live predictions.</p>
-            <p class="proj-stack"><span class="ch-tag ch4">Software and data</span> Python, scikit-learn, Streamlit</p>
-          </li>
-          <li class="proj" data-ch="ch4">
-            <h3><a href="https://github.com/A7medSala71/Carvilla-WebApplication">CarVilla showroom web app</a></h3>
-            <p class="prose">A full-stack car showroom with bookings and separate admin and user dashboards.</p>
-            <p class="proj-stack"><span class="ch-tag ch4">Software and data</span> C#, ASP.NET MVC, SQL Server</p>
-          </li>
-          <li class="proj" data-ch="ch4">
-            <h3><a href="https://github.com/A7medSala71/Hotel-Network-Project">Hotel network design</a></h3>
-            <p class="prose">A hierarchical hotel network simulated with VLANs, IP subnetting, OSPF, DHCP and DNS.</p>
-            <p class="proj-stack"><span class="ch-tag ch4">Software and data</span> Cisco Packet Tracer</p>
-          </li>
-          <li class="proj" data-ch="ch4">
-            <h3><a href="https://github.com/A7medSala71/Paint-and-Play-CPP-Project">Paint and Play</a></h3>
-            <p class="prose">A Paint-style drawing application built with object-oriented C++ and the CMU Graphics Library.</p>
-            <p class="proj-stack"><span class="ch-tag ch4">Software and data</span> C++</p>
-          </li>
+        <ul class="index">
+          <li class="proj" data-ch="ch2"><details>
+            <summary><span class="ix-name">Marine species classification</span><span class="ch-tag ch2">Vision and ML</span><span class="ix-stack">TensorFlow, EfficientNetB0</span></summary>
+            <div class="ix-body"><p>Fine-tuned EfficientNetB0 on FathomNet imagery with three strategies and flagged unknown species with MSP-based out-of-distribution detection.</p><a href="https://github.com/A7medSala71/marine_species">View on GitHub</a></div>
+          </details></li>
+          <li class="proj" data-ch="ch2"><details>
+            <summary><span class="ix-name">EEG sleep staging with a TCN</span><span class="ch-tag ch2">Vision and ML</span><span class="ix-stack">PyTorch, Sleep-EDF</span></summary>
+            <div class="ix-body"><p>A causal dilated temporal convolutional network for five-class sleep staging, with class-weighted loss for heavy label imbalance.</p><a href="https://github.com/A7medSala71/sleep_stage_tcn">View on GitHub</a></div>
+          </details></li>
+          <li class="proj" data-ch="ch2"><details>
+            <summary><span class="ix-name">Convolutional autoencoder on SVHN</span><span class="ch-tag ch2">Vision and ML</span><span class="ix-stack">PyTorch</span></summary>
+            <div class="ix-body"><p>Compared 64- and 16-dimensional latent spaces to see how much compression costs in reconstruction quality.</p><a href="https://github.com/A7medSala71/svhn_autoencoder">View on GitHub</a></div>
+          </details></li>
+          <li class="proj" data-ch="ch2"><details>
+            <summary><span class="ix-name">Heart disease prediction</span><span class="ch-tag ch2">Vision and ML</span><span class="ix-stack">scikit-learn</span></summary>
+            <div class="ix-body"><p>An ML pipeline on the UCI Heart Disease dataset with preprocessing, feature engineering and tuning, reaching about 85% accuracy.</p><a href="https://github.com/A7medSala71/Heart-Disease-Model">View on GitHub</a></div>
+          </details></li>
+          <li class="proj" data-ch="ch1"><details>
+            <summary><span class="ix-name">Wi-Fi robot car with cloud control</span><span class="ch-tag ch1">Embedded and IoT</span><span class="ix-stack">ESP8266, Firebase</span></summary>
+            <div class="ix-body"><p>A 4WD ESP8266 robot with manual, gyroscope-tilt and autonomous obstacle-avoidance modes, driven from a real-time dashboard on Vercel.</p><a href="https://github.com/A7medSala71/Robot-Car">View on GitHub</a></div>
+          </details></li>
+          <li class="proj" data-ch="ch1"><details>
+            <summary><span class="ix-name">Smart blind stick</span><span class="ch-tag ch1">Embedded and IoT</span><span class="ix-stack">Arduino, GPS, GSM</span></summary>
+            <div class="ix-body"><p>Ultrasonic obstacle detection with emergency GPS location sent by SMS over GSM.</p><a href="https://github.com/A7medSala71/Smart-Blind-Stick-GPS-GSM">View on GitHub</a></div>
+          </details></li>
+          <li class="proj" data-ch="ch4"><details>
+            <summary><span class="ix-name">Student performance prediction</span><span class="ch-tag ch4">Software and data</span><span class="ix-stack">scikit-learn, Streamlit</span></summary>
+            <div class="ix-body"><p>An end-to-end ML pipeline on 20K records with a Streamlit app for live predictions.</p><a href="https://github.com/A7medSala71/Smart-Student-Performance-Prediction-Model">View on GitHub</a></div>
+          </details></li>
+          <li class="proj" data-ch="ch4"><details>
+            <summary><span class="ix-name">CarVilla showroom web app</span><span class="ch-tag ch4">Software and data</span><span class="ix-stack">C#, ASP.NET MVC, SQL Server</span></summary>
+            <div class="ix-body"><p>A full-stack car showroom with bookings and separate admin and user dashboards.</p><a href="https://github.com/A7medSala71/Carvilla-WebApplication">View on GitHub</a></div>
+          </details></li>
+          <li class="proj" data-ch="ch4"><details>
+            <summary><span class="ix-name">Hotel network design</span><span class="ch-tag ch4">Software and data</span><span class="ix-stack">Cisco Packet Tracer</span></summary>
+            <div class="ix-body"><p>A hierarchical hotel network simulated with VLANs, IP subnetting, OSPF, DHCP and DNS.</p><a href="https://github.com/A7medSala71/Hotel-Network-Project">View on GitHub</a></div>
+          </details></li>
+          <li class="proj" data-ch="ch4"><details>
+            <summary><span class="ix-name">Paint and Play</span><span class="ch-tag ch4">Software and data</span><span class="ix-stack">C++</span></summary>
+            <div class="ix-body"><p>A Paint-style drawing application built with object-oriented C++ and the CMU Graphics Library.</p><a href="https://github.com/A7medSala71/Paint-and-Play-CPP-Project">View on GitHub</a></div>
+          </details></li>
         </ul>
 
         <p class="more">
@@ -282,91 +269,78 @@
       </div>
     </section>
 
-    <!-- Skills -->
-    <section class="sec" id="skills" aria-labelledby="h-skills">
-      <h2 id="h-skills">Skills</h2>
-      <div class="sec-body">
-        <dl class="skills">
-          <div><dt><span class="ch-tag ch2">Vision and ML</span></dt><dd>PyTorch, TensorFlow/Keras, scikit-learn, OpenCV, Albumentations, pandas, NumPy, ONNX, TensorRT</dd></div>
-          <div><dt><span class="ch-tag ch3">LLMs and agents</span></dt><dd>Gemini and Groq APIs, n8n agents, mutation testing with mutmut, Pytest</dd></div>
-          <div><dt><span class="ch-tag ch1">Embedded and IoT</span></dt><dd>ESP32, ESP8266, PIC16F877A (MPLAB X), Arduino, Raspberry Pi, Jetson Orin Nano, ROS 2, UART, I²C, SPI, RS485/Modbus, PCA9685, MPU6050, EasyEDA</dd></div>
-          <div><dt><span class="ch-tag ch4">Software and data</span></dt><dd>Next.js, ASP.NET MVC, REST APIs, webhooks, Firebase RTDB, MySQL, SQL Server, Docker, Vercel, Git</dd></div>
-          <div><dt>Languages</dt><dd>Python, C/C++, C#, SQL, JavaScript/TypeScript, MATLAB, SystemVerilog</dd></div>
-          <div><dt>Spoken</dt><dd>Arabic (native); English, IELTS Academic 6.5 (CEFR B2, November 2026)</dd></div>
-        </dl>
-      </div>
-    </section>
+    <!-- ===== About: skills, education, leadership, certificates (light, tinted) ===== -->
+    <section class="sec light alt" id="about" aria-labelledby="h-about">
+      <div class="wrap">
+        <h2 class="sec-title" id="h-about">About</h2>
+        <div class="about-grid">
+          <div class="about-block about-skills" id="skills">
+            <h3 class="block-head">Skills</h3>
+            <dl class="skills">
+              <div><dt><span class="ch-tag ch2">Vision and ML</span></dt><dd>PyTorch, TensorFlow/Keras, scikit-learn, OpenCV, Albumentations, pandas, NumPy, ONNX, TensorRT</dd></div>
+              <div><dt><span class="ch-tag ch3">LLMs and agents</span></dt><dd>Gemini and Groq APIs, n8n agents, mutation testing with mutmut, Pytest</dd></div>
+              <div><dt><span class="ch-tag ch1">Embedded and IoT</span></dt><dd>ESP32, ESP8266, PIC16F877A, Arduino, Raspberry Pi, Jetson Orin Nano, ROS 2, UART, I²C, SPI, RS485/Modbus, EasyEDA</dd></div>
+              <div><dt><span class="ch-tag ch4">Software and data</span></dt><dd>Next.js, ASP.NET MVC, REST APIs, Firebase, MySQL, SQL Server, Docker, Vercel, Git</dd></div>
+              <div><dt>Languages</dt><dd>Python, C/C++, C#, SQL, JavaScript/TypeScript, MATLAB, SystemVerilog</dd></div>
+              <div><dt>Spoken</dt><dd>Arabic (native); English, IELTS Academic 6.5 (CEFR B2)</dd></div>
+            </dl>
+          </div>
 
-    <!-- Education -->
-    <section class="sec" id="education" aria-labelledby="h-education">
-      <h2 id="h-education">Education</h2>
-      <div class="sec-body">
-        <div class="edu">
-          <h3>Zewail City of Science, Technology and Innovation</h3>
-          <p class="job-where">B.Sc. Communications and Information Engineering, October 2022 to July 2027 (expected)</p>
-          <p class="prose">CGPA 3.56/4.00 with 145 credit hours. Provost’s Honors Roll in Fall 2025 (term GPA 3.87) and Spring 2026 (term GPA 3.89).
-            A grades in Machine Learning, Computer Vision, Neural Networks and Deep Learning, Embedded Systems, DSP, Information Theory and Coding,
-            Statistical Inference, Computer Architecture and Control Systems. This term: IoT Systems Engineering, Big Data Analytics, Cloud Computing,
-            Optimization and Scientific Writing.</p>
-        </div>
-        <div class="edu">
-          <h3>Bani Sweif STEM School</h3>
-          <p class="job-where">High school diploma, 2019 to 2022</p>
-        </div>
-      </div>
-    </section>
+          <div class="about-block" id="education">
+            <h3 class="block-head">Education</h3>
+            <p class="edu-name">Zewail City of Science, Technology and Innovation</p>
+            <p class="edu-meta">B.Sc. Communications and Information Engineering, 2022 to 2027 (expected)</p>
+            <p class="edu-stat"><span>3.56</span> CGPA out of 4.00, with term GPAs of 3.87 (Fall 2025) and 3.89 (Spring 2026) on the Provost’s Honors Roll.</p>
+            <p class="edu-text">A grades in Machine Learning, Computer Vision, Neural Networks and Deep Learning, Embedded Systems, DSP, Information Theory and Coding, Statistical Inference, Computer Architecture and Control Systems.</p>
+            <p class="edu-name small">Bani Sweif STEM School</p>
+            <p class="edu-meta">High school diploma, 2019 to 2022</p>
+          </div>
 
-    <!-- Recognition -->
-    <section class="sec" id="recognition" aria-labelledby="h-recognition">
-      <h2 id="h-recognition">Leadership and certificates</h2>
-      <div class="sec-body two-col">
-        <div>
-          <h3 class="col-head">Leadership</h3>
-          <ul class="plain">
-            <li><strong>Member of Parliament, CIE department</strong>, Zewail City Student Parliament, May 2026 to now</li>
-            <li><strong>Paper presenter</strong>, IC-FTAI 2026, Alexandria</li>
-            <li><strong>Head of communication and control</strong>, EURUS Team, Nov 2025 to May 2026</li>
-            <li><strong>Representative of CIE batch 22</strong>, Zewail City, Feb 2025 to May 2026</li>
-            <li><strong>Participant</strong>, NASA Space Apps Challenge, Oct 2025</li>
-            <li><strong>Presenter</strong>, 20th Undergraduate Research Forum, Nile University, Aug 2025</li>
-            <li><strong>FR committee member</strong>, IEEE Zewail City Student Branch, Nov 2023 to Mar 2024</li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="col-head">Certificates</h3>
-          <ul class="plain">
-            <li><a href="https://learn.nvidia.com/certificates?id=Zrtl97QiSNGIpnL0m2DGBQ">Getting Started with Deep Learning</a>, NVIDIA DLI, Sep 2025</li>
-            <li>Machine Learning Track (60 hours), Genius Technology Center, Sep 2025</li>
-            <li><a href="https://sprints.ai/en-eg/journeys/learning/ID%20-%20SPR%20-%2096V8C6/view-certificate-serial">AI and ML Summer Camp (40 hours)</a>, Sprints × Microsoft, 2024</li>
-            <li>Data Cleaning, Kaggle Learn, Sep 2025</li>
-            <li>Introduction to Generative AI Concepts, Microsoft Learn, Aug 2025</li>
-            <li><a href="https://coursera.org/verify/ZASWSVH2FFPN">C for Everyone: Programming Fundamentals</a>, UC Santa Cruz, Jan 2024</li>
-            <li><a href="https://coursera.org/verify/ZYL9DY4U8LMW">Foundations: Data, Data, Everywhere</a>, Google, Oct 2023</li>
-          </ul>
+          <div class="about-block" id="recognition">
+            <h3 class="block-head">Leadership</h3>
+            <ul class="plain">
+              <li><strong>Member of Parliament, CIE department</strong> <span>Zewail City Student Parliament, May 2026 to now</span></li>
+              <li><strong>Paper presenter</strong> <span>IC-FTAI 2026, Alexandria</span></li>
+              <li><strong>Head of communication and control</strong> <span>EURUS Team, Nov 2025 to May 2026</span></li>
+              <li><strong>Representative of CIE batch 22</strong> <span>Zewail City, Feb 2025 to May 2026</span></li>
+              <li><strong>Participant</strong> <span>NASA Space Apps Challenge, Oct 2025</span></li>
+              <li><strong>Presenter</strong> <span>20th Undergraduate Research Forum, Nile University, Aug 2025</span></li>
+              <li><strong>FR committee member</strong> <span>IEEE Zewail City Student Branch, Nov 2023 to Mar 2024</span></li>
+            </ul>
+          </div>
+
+          <div class="about-block">
+            <h3 class="block-head">Certificates</h3>
+            <ul class="plain">
+              <li><a href="https://learn.nvidia.com/certificates?id=Zrtl97QiSNGIpnL0m2DGBQ"><strong>Getting Started with Deep Learning</strong></a> <span>NVIDIA DLI, Sep 2025</span></li>
+              <li><strong>Machine Learning Track (60 hours)</strong> <span>Genius Technology Center, Sep 2025</span></li>
+              <li><a href="https://sprints.ai/en-eg/journeys/learning/ID%20-%20SPR%20-%2096V8C6/view-certificate-serial"><strong>AI and ML Summer Camp (40 hours)</strong></a> <span>Sprints × Microsoft, 2024</span></li>
+              <li><strong>Data Cleaning</strong> <span>Kaggle Learn, Sep 2025</span></li>
+              <li><strong>Introduction to Generative AI Concepts</strong> <span>Microsoft Learn, Aug 2025</span></li>
+              <li><a href="https://coursera.org/verify/ZASWSVH2FFPN"><strong>C for Everyone: Programming Fundamentals</strong></a> <span>UC Santa Cruz, Jan 2024</span></li>
+              <li><a href="https://coursera.org/verify/ZYL9DY4U8LMW"><strong>Foundations: Data, Data, Everywhere</strong></a> <span>Google, Oct 2023</span></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact -->
-    <section class="sec contact" id="contact" aria-labelledby="h-contact">
-      <h2 id="h-contact">Contact</h2>
-      <div class="sec-body">
-        <p class="contact-lead">Email is the quickest way to reach me, for roles, research or collaborations.</p>
-        <ul class="contact-list">
-          <li><a href="mailto:a7med.alah1416@gmail.com">a7med.alah1416@gmail.com</a></li>
+    <!-- ===== Contact (dark) ===== -->
+    <section class="contact dark" id="contact" aria-labelledby="h-contact">
+      <div class="wrap">
+        <h2 class="contact-q" id="h-contact">Working on something in ML, vision or embedded systems? Let’s talk.</h2>
+        <a class="contact-mail" href="mailto:a7med.alah1416@gmail.com">a7med.alah1416@gmail.com</a>
+        <ul class="contact-links">
           <li><a href="https://www.linkedin.com/in/ahmed-salah-40a6322b3/">LinkedIn</a></li>
           <li><a href="https://github.com/A7medSala71">GitHub</a></li>
           <li><a href="tel:+201553138411">+20 155 313 8411</a></li>
+          <li><a href="assets/Ahmed_Salah_CV.pdf">CV (PDF)</a></li>
         </ul>
-        <p class="job-where">Giza, Egypt</p>
+        <p class="foot">Giza, Egypt. Updated December 2026.</p>
       </div>
     </section>
   </main>
 
-  <footer class="site-foot">
-    <p>Updated November 2026.</p>
-  </footer>
-
-  <script src="scripts/main.js" defer></script>
+  <script src="scripts/main.js?v=3" defer></script>
 </body>
 </html>
