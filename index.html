@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/style.css?v=3">
+  <link rel="stylesheet" href="styles/style.css?v=4">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -106,7 +106,25 @@
               I built the validity-gated mutation-testing evaluator, ran the 360-run study (30 functions, 3 repeats, 4 systems), analysed it with
               paired Wilcoxon tests and Holm correction, and wrote the Results and Discussion.
             </p>
-            <p class="paper-links"><a href="https://github.com/A7medSala71/AI-Agentic-Testing">Code on GitHub</a></p>
+            <details class="abstract">
+              <summary>Read the abstract</summary>
+              <p>LLM-based unit-test generation is usually judged by coverage, which says little about whether the generated assertions detect faults.
+              We evaluate whether a mutation-guided refinement loop improves the mutation score of LLM-generated Python tests, and whether asking the model
+              to predict program state before writing a test (Variant 2) outperforms feeding it the raw error trace (Variant 1). Both variants are compared
+              with single-shot generation (Baseline A) and a five-call consensus pipeline (Baseline B) in 360 runs (30 functions × 3 repeats × 4 systems)
+              with one model (Gemini), plus a one-call Groq proof of concept. Every suite is scored by a validity-gated evaluator: tests that fail on the
+              unmutated code are discarded, and a suite with no valid test scores zero. Mean mutation scores are 77.1% (A), 77.0% (B), 79.2% (Variant 1)
+              and 78.2% (Variant 2). Both variants gain 1–2 percentage points over Baseline A (Holm-corrected, run level); neither differs from Baseline B
+              or from the other, and no comparison is significant when functions are the unit of analysis (n = 30). About one run in three yields a suite
+              with at least one failing test, which moves scores more than the differences between systems do; Variant 2 yields the most (39 of 90).
+              The variants use about one third of Baseline B’s tokens (2659 and 2720 versus 8430 per run). The evaluator, archived suites and all results
+              are released.</p>
+            </details>
+            <div class="paper-actions">
+              <a class="btn btn-ink" href="assets/Salah_IC-FTAI2026_Oracle-Quality_Test_Generation.pdf">Read the paper (PDF, 6 pages)</a>
+              <a class="btn btn-ghost" href="https://github.com/A7medSala71/AI-Agentic-Testing">Code and data on GitHub</a>
+            </div>
+            <p class="paper-note">Accepted manuscript. The final version will appear in the IC-FTAI 2026 proceedings.</p>
           </div>
           <dl class="readouts">
             <div class="readout">
@@ -139,7 +157,7 @@
             <p class="job-when">Jul – Aug 2026</p>
             <h3>Research intern, pipeline and evaluation lead</h3>
             <p class="job-where">Agentic AI Testing, CSAI, Zewail City</p>
-            <p class="job-text">Built the refinement pipeline and evaluator behind the IC-FTAI 2026 paper. Supervised by Dr. Doaa Shawky and Dr. Hassan Rashwan; rated “excellent” by the program director.</p>
+            <p class="job-text">Built the refinement pipeline and evaluator behind the <a href="assets/Salah_IC-FTAI2026_Oracle-Quality_Test_Generation.pdf">IC-FTAI 2026 paper</a>. Supervised by Dr. Doaa Shawky and Dr. Hassan Rashwan; rated “excellent” by the program director.</p>
           </li>
           <li class="job" id="job-dafi" data-ch="ch3" data-start="2026-07-22" data-end="2026-08-27" data-short="DaFi Labs">
             <p class="job-when">Jul – Aug 2026</p>
@@ -341,6 +359,6 @@
     </section>
   </main>
 
-  <script src="scripts/main.js?v=3" defer></script>
+  <script src="scripts/main.js?v=4" defer></script>
 </body>
 </html>
