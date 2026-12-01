@@ -230,6 +230,18 @@ a:hover { text-decoration-color: currentColor; }
 .btn-ghost:hover { border-color: var(--ink); color: var(--ink) !important; }
 .paper-note { margin-top: .85rem; font-size: .82rem; color: var(--ink-2); }
 
+.paper-side { display: grid; gap: 1.25rem; }
+.paper-cover { position: relative; display: block; border-radius: 10px; overflow: hidden; background: #fff;
+  border: 1px solid var(--rule); box-shadow: 0 30px 60px -38px rgba(14, 26, 22, .55);
+  aspect-ratio: 794 / 560; text-decoration: none; transition: transform .35s var(--ease-out), box-shadow .35s var(--ease-out); }
+.paper-cover img { display: block; width: 100%; height: auto; }
+.paper-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(14, 26, 22, .85)); }
+.paper-cover-label { position: absolute; left: 1.1rem; right: 1.1rem; bottom: 1rem; z-index: 1; color: #fff; font-weight: 700; font-size: .95rem;
+  display: flex; align-items: center; gap: .6rem; }
+.paper-cover-label::before { content: "PDF"; font-size: .7rem; font-weight: 800; letter-spacing: .03em; color: var(--scope); background: var(--ch1);
+  padding: .2rem .4rem; border-radius: 3px; }
+.paper-cover:hover { transform: translateY(-4px); box-shadow: 0 36px 60px -34px rgba(14, 26, 22, .6); }
+.paper-cover:hover .paper-cover-label { text-decoration: underline; text-underline-offset: .2em; }
 .readouts { margin: 0; background: var(--scope); color: var(--on-dark); border-radius: 14px; padding: .5rem 1.6rem;
   box-shadow: 0 30px 60px -35px rgba(14, 26, 22, .6); }
 .readout { padding: 1.25rem 0; }
